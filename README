@@ -1,0 +1,67 @@
+# NASDAQ-100 Volatility Regime Detection Engine
+
+Made by devbyte
+
+I built this tool to detect what "mood" the NASDAQ-100 is in whether it's calm, normal, jittery, or straight-up panicking.
+
+It breaks the market down into four regimes:
+-Low Vol (chill, trending nicely)
+-Medium Vol (business as usual)
+-High Vol (things are getting spicy)
+-Crisis (brace yourself)
+
+What’s Inside
+
+The engine combines several models I implemented from scratch and a lot of coffee and obv with some external help as well:
+
+- A proper GARCH(1,1) with Student-t errors
+- A full Gaussian Hidden Markov Model (HMM) with Baum-Welch EM
+- A Kalman filter to smooth out noisy volatility
+- Jump detection using the BNS test
+- An adaptive ensemble that fuses everything together with special attention to catching crises quickly
+
+It also does decent feature engineering Parkinson and Garman-Klass estimators, realized vol across different windows, real VIX when available, and some momentum signals.
+
+ How to Use It
+
+```bash
+Train the models (fetches latest data)
+python main.py train
+
+Check the current regime
+python main.py predict
+
+Run it live (checks every 60 seconds)
+python main.py run --interval 60
+
+Run a proper walk-forward backtest
+python main.py backtest
+
+Generate some charts
+python main.py dashboard
+
+See what the regime was on a specific date
+python main.py backdate --date 2008-10-13
+
+What It’s Good For
+
+Studying how volatility regimes behave
+Testing vol-based timing strategies
+Learning how these quant models actually work under the hood
+Personal market monitoring
+
+Honest Limitations:-
+
+This is not a finished production system. Right now:
+
+Live updates use simple polling with Yahoo Finance (can be flaky)
+No proper API or WebSocket streaming yet
+No Docker setup or 24/7 deployment stuff
+Best used for research and personal experimentation rather than running a live trading bot
+
+The math and core logic are solid, but the operational side is still basic.
+
+Feel free to play around with it. If you improve it or add the missing pieces (API, better streaming, etc.), I’d love to see what you do with it.
+Made with ❤️ (and a lot of coffee) by devbyte
+
+adios
